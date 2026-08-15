@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numbers Adventure - Aprende los Números en Inglés</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Fredoka & Comic Neue for friendly typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library for celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * {
+            font-family: 'Fredoka', cursive, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-comic {
+            font-family: 'Comic Neue', cursive, sans-serif;
+        }
+
+        /* Animated background pattern */
+        .bg-pattern {
+            background-color: #f0fdf4;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px), radial-gradient(#cbd5e1 1.5px, #f0fdf4 1.5px);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+        }
+
+        /* Fun floating animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        @keyframes bounce-gentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 18px rgba(234, 179, 8, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+        }
+
+        @keyframes wrong-shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .animate-bounce-gentle {
+            animation: bounce-gentle 2s ease-in-out infinite;
+        }
+
+        .animate-pulse-ring {
+            animation: pulse-ring 2s infinite;
+        }
+
+        .animate-shake {
+            animation: wrong-shake 0.4s ease-in-out;
+        }
+
+        /* Custom scrollbar for teacher dashboard */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen text-slate-800 flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Top Header Navigation -->
+    <header class="w-full bg-white/80 backdrop-blur-md border-b-4 border-yellow-300 shadow-md sticky top-0 z-40 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <!-- App Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showScreen('screen-home')">
+                <div class="w-12 h-12 bg-yellow-400 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg transform -rotate-6">
+                    <i class="fa-solid fa-shapes"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold text-indigo-600 tracking-wide drop-shadow-sm">
+                        Numbers Kids!
+                    </h1>
+                    <p class="text-xs text-pink-500 font-bold tracking-wider uppercase">Aprende Inglés Jugando</p>
+                </div>
+            </div>
+
+            <!-- Header Quick Actions -->
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleAudioSpeech()" id="btn-audio-toggle" title="Probar Sonido" class="bg-amber-100 hover:bg-amber-200 text-amber-700 px-3 py-2 rounded-2xl font-bold flex items-center space-x-2 transition-all shadow-sm">
+                    <i class="fa-solid fa-volume-high text-lg"></i>
+                    <span class="hidden sm:inline text-sm">Voz HD</span>
+                </button>
+                <button onclick="showTeacherLogin()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-2xl font-bold text-sm flex items-center space-x-2 shadow-md transition-all transform hover:scale-105">
+                    <i class="fa-solid fa-chalkboard-user text-base"></i>
+                    <span>Modo Docente</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-grow flex flex-col justify-center">
+
+        <!-- SCREEN 1: HOME / MODE SELECTOR -->
+        <section id="screen-home" class="w-full transition-all duration-300">
+            <div class="text-center max-w-3xl mx-auto space-y-6">
+                <!-- Mascot & Banner -->
+                <div class="relative inline-block my-2">
+                    <div class="w-32 h-32 md:w-40 md:h-40 bg-gradient-to-tr from-pink-400 to-yellow-300 rounded-full flex items-center justify-center shadow-xl mx-auto border-4 border-white animate-float">
+                        <span class="text-6xl md:text-7xl">🎈</span>
+                    </div>
+                    <span class="absolute -bottom-2 right-2 bg-emerald-500 text-white text-xs font-black px-3 py-1 rounded-full shadow-md border-2 border-white uppercase">
+                        1 to 10
+                    </span>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-3xl md:text-5xl font-black text-indigo-900 leading-tight">
+                        ¡Bienvenidos a la Aventura de los Números!
+                    </h2>
+                    <p class="text-lg md:text-xl text-slate-600 font-medium">
+                        Aprende a contar y pronunciar en inglés de forma divertida.
+                    </p>
+                </div>
+
+                <!-- Main Action Buttons -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 max-w-xl mx-auto">
+                    <!-- Student Mode Card -->
+                    <button onclick="showScreen('screen-register')" class="group relative bg-gradient-to-b from-emerald-400 to-green-500 hover:from-emerald-500 hover:to-green-600 text-white p-6 rounded-3xl shadow-xl transition-all duration-300 transform hover:-translate-y-2 active:scale-95 border-b-8 border-green-700 flex flex-col items-center justify-center text-center">
+                        <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <span class="text-2xl font-black tracking-wide">MODO ALUMNO</span>
+                        <span class="text-xs text-green-100 font-semibold mt-1">¡A jugar y aprender! (Jardín y Transición)</span>
+                    </button>
+
+                    <!-- Teacher Mode Card -->
+                    <button onclick="showTeacherLogin()" class="group relative bg-gradient-to-b from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white p-6 rounded-3xl shadow-xl transition-all duration-300 transform hover:-translate-y-2 active:scale-95 border-b-8 border-indigo-900 flex flex-col items-center justify-center text-center">
+                        <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <span class="text-2xl font-black tracking-wide">MODO DOCENTE</span>
+                        <span class="text-xs text-purple-200 font-semibold mt-1">Acceso para Profe Darlis Castilla</span>
+                    </button>
+                </div>
+
+                <!-- Fun Numbers Showcase -->
+                <div class="pt-8 flex flex-wrap justify-center gap-2 md:gap-3 opacity-90">
+                    <span class="px-3 py-2 bg-pink-100 text-pink-600 font-black rounded-2xl text-lg shadow-sm">1 One</span>
+                    <span class="px-3 py-2 bg-blue-100 text-blue-600 font-black rounded-2xl text-lg shadow-sm">2 Two</span>
+                    <span class="px-3 py-2 bg-amber-100 text-amber-600 font-black rounded-2xl text-lg shadow-sm">3 Three</span>
+                    <span class="px-3 py-2 bg-purple-100 text-purple-600 font-black rounded-2xl text-lg shadow-sm">4 Four</span>
+                    <span class="px-3 py-2 bg-emerald-100 text-emerald-600 font-black rounded-2xl text-lg shadow-sm">5 Five</span>
+                    <span class="px-3 py-2 bg-rose-100 text-rose-600 font-black rounded-2xl text-lg shadow-sm">6 Six</span>
+                    <span class="px-3 py-2 bg-cyan-100 text-cyan-600 font-black rounded-2xl text-lg shadow-sm">7 Seven</span>
+                    <span class="px-3 py-2 bg-orange-100 text-orange-600 font-black rounded-2xl text-lg shadow-sm">8 Eight</span>
+                    <span class="px-3 py-2 bg-teal-100 text-teal-600 font-black rounded-2xl text-lg shadow-sm">9 Nine</span>
+                    <span class="px-3 py-2 bg-indigo-100 text-indigo-600 font-black rounded-2xl text-lg shadow-sm">10 Ten</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: STUDENT REGISTRATION -->
+        <section id="screen-register" class="hidden w-full transition-all duration-300">
+            <div class="max-w-lg mx-auto bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-yellow-200 relative">
+                <!-- Back Button -->
+                <button onclick="showScreen('screen-home')" class="absolute top-4 left-4 w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center font-bold transition-all">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+
+                <div class="text-center mt-2 mb-6">
+                    <div class="w-16 h-16 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-2">
+                        <i class="fa-solid fa-child-reaching"></i>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-black text-indigo-900">¡Hola, pequeño explorador!</h3>
+                    <p class="text-slate-500 text-sm mt-1">Escribe tu nombre para guardar tus estrellas ⭐</p>
+                </div>
+
+                <form id="student-form" onsubmit="handleRegistration(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-slate-700 text-base font-bold mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-signature text-pink-500"></i> Nombre:
+                        </label>
+                        <input type="text" id="student-firstname" required placeholder="Ej. Mateo" class="w-full px-5 py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl text-lg font-bold text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-700 text-base font-bold mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-user-tag text-purple-500"></i> Apellido:
+                        </label>
+                        <input type="text" id="student-lastname" required placeholder="Ej. Pérez" class="w-full px-5 py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl text-lg font-bold text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-700 text-base font-bold mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-school text-emerald-500"></i> Selecciona tu Grado:
+                        </label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="student-grade" value="Jardín" checked class="peer hidden">
+                                <div class="p-4 text-center rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 font-extrabold text-lg transition-all flex flex-col items-center gap-1 shadow-sm">
+                                    <span class="text-2xl">🌱</span>
+                                    <span>Jardín</span>
+                                    <span class="text-xs text-slate-400 font-normal">(4-5 años)</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="student-grade" value="Transición" class="peer hidden">
+                                <div class="p-4 text-center rounded-2xl border-2 border-slate-200 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 font-extrabold text-lg transition-all flex flex-col items-center gap-1 shadow-sm">
+                                    <span class="text-2xl">🚀</span>
+                                    <span>Transición</span>
+                                    <span class="text-xs text-slate-400 font-normal">(5-6 años)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-indigo-950 font-black text-xl py-4 rounded-2xl shadow-xl transition-all transform hover:scale-[1.02] active:scale-95 border-b-4 border-amber-600 flex items-center justify-center gap-2 mt-4">
+                        <span>¡EMPEZAR A JUGAR!</span>
+                        <i class="fa-solid fa-rocket text-2xl"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: GAME 1 - AUDITIVO (LISTENING) -->
+        <section id="screen-game1" class="hidden w-full transition-all duration-300">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-sky-200 max-w-3xl mx-auto">
+                <!-- Progress Header -->
+                <div class="flex items-center justify-between border-b pb-4 mb-6">
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-sky-100 text-sky-700 font-black px-4 py-2 rounded-2xl text-sm md:text-base">
+                            Juego 1: Auditivo 🎧
+                        </span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-slate-500 font-bold text-sm">Progreso:</span>
+                        <span id="g1-progress-text" class="font-black text-indigo-600 text-lg">1/3</span>
+                    </div>
+                </div>
+
+                <div class="text-center space-y-6">
+                    <h3 class="text-2xl md:text-3xl font-black text-slate-800">
+                        ¡Escucha con atención y presiona el número correcto!
+                    </h3>
+
+                    <!-- Audio Play Button -->
+                    <div class="py-4">
+                        <button onclick="playCurrentQuestionSpeech()" class="animate-pulse-ring bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-indigo-950 px-8 py-6 rounded-3xl font-black text-2xl shadow-xl transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center space-x-4 mx-auto border-b-8 border-amber-600">
+                            <i class="fa-solid fa-volume-high text-4xl animate-bounce"></i>
+                            <span>ESCUCHAR NÚMERO 🔊</span>
+                        </button>
+                        <p class="text-xs text-slate-400 mt-2 font-medium">Presiona el botón para escuchar la voz en inglés</p>
+                    </div>
+
+                    <!-- Number Choices (Cards) -->
+                    <div id="g1-options-container" class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+                        <!-- Dynamic Options loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: GAME 2 - ESCRITURA Y LECTURA (WORD MATCH) -->
+        <section id="screen-game2" class="hidden w-full transition-all duration-300">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-purple-200 max-w-3xl mx-auto">
+                <!-- Progress Header -->
+                <div class="flex items-center justify-between border-b pb-4 mb-6">
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-purple-100 text-purple-700 font-black px-4 py-2 rounded-2xl text-sm md:text-base">
+                            Juego 2: Lectura y Palabra 📖
+                        </span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-slate-500 font-bold text-sm">Progreso:</span>
+                        <span id="g2-progress-text" class="font-black text-indigo-600 text-lg">2/3</span>
+                    </div>
+                </div>
+
+                <div class="text-center space-y-6">
+                    <h3 class="text-2xl md:text-3xl font-black text-slate-800">
+                        ¿A qué número o cantidad corresponde esta palabra?
+                    </h3>
+
+                    <!-- Word Banner -->
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-6 rounded-3xl shadow-lg max-w-md mx-auto flex items-center justify-between">
+                        <span id="g2-target-word" class="text-4xl md:text-5xl font-black tracking-wider uppercase font-comic">
+                            ---
+                        </span>
+                        <button onclick="speakWord(state.g2CurrentTarget.english)" class="w-12 h-12 bg-white/20 hover:bg-white/30 rounded-2xl flex items-center justify-center text-white text-xl transition-all">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <!-- Options Container -->
+                    <div id="g2-options-container" class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+                        <!-- Dynamic Options -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 5: GAME 3 - CONTEO ANIMADO (COUNTING) -->
+        <section id="screen-game3" class="hidden w-full transition-all duration-300">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-emerald-200 max-w-3xl mx-auto">
+                <!-- Progress Header -->
+                <div class="flex items-center justify-between border-b pb-4 mb-6">
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-emerald-100 text-emerald-700 font-black px-4 py-2 rounded-2xl text-sm md:text-base">
+                            Juego 3: Conteo Animado 🎈
+                        </span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-slate-500 font-bold text-sm">Progreso:</span>
+                        <span id="g3-progress-text" class="font-black text-indigo-600 text-lg">3/3</span>
+                    </div>
+                </div>
+
+                <div class="text-center space-y-6">
+                    <h3 class="text-2xl md:text-3xl font-black text-slate-800">
+                        ¡Cuenta los objetos en pantalla y elige la opción!
+                    </h3>
+
+                    <!-- Animated Objects Canvas Display -->
+                    <div id="g3-objects-box" class="min-h-[160px] bg-amber-50 border-2 border-dashed border-amber-300 rounded-3xl p-6 flex flex-wrap items-center justify-center gap-4 shadow-inner">
+                        <!-- Dynamic Emojis/Objects inserted here -->
+                    </div>
+
+                    <!-- Options Container -->
+                    <div id="g3-options-container" class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+                        <!-- Dynamic Options -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 6: RESULTS & CELEBRATION -->
+        <section id="screen-results" class="hidden w-full transition-all duration-300">
+            <div class="max-w-xl mx-auto bg-white rounded-3xl p-8 shadow-2xl border-4 border-yellow-300 text-center space-y-6 relative overflow-hidden">
+                <!-- Trophy Icon -->
+                <div class="relative inline-block">
+                    <div class="w-28 h-28 bg-gradient-to-tr from-yellow-300 to-amber-500 rounded-full flex items-center justify-center text-5xl shadow-xl mx-auto border-4 border-white animate-bounce-gentle">
+                        🏆
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-3xl md:text-4xl font-black text-indigo-900">
+                        ¡FELICIDADES! 🎉
+                    </h2>
+                    <p id="res-student-name" class="text-xl font-bold text-pink-600">
+                        Excelente trabajo, Campeón
+                    </p>
+                    <p class="text-slate-500 text-sm">¡Has completado la lección de números en inglés!</p>
+                </div>
+
+                <!-- Score Badge Card -->
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-6 max-w-sm mx-auto shadow-sm">
+                    <span class="text-slate-600 font-bold uppercase text-xs tracking-wider block mb-1">Puntaje Final</span>
+                    <div class="flex items-center justify-center gap-2">
+                        <span id="res-score-number" class="text-5xl font-black text-indigo-600">0</span>
+                        <span class="text-3xl font-black text-indigo-300">/ 300</span>
+                    </div>
+                    <div id="res-stars-container" class="flex justify-center gap-2 text-3xl mt-3 text-amber-400">
+                        <!-- Stars generated via JS -->
+                    </div>
+                </div>
+
+                <!-- Navigation Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                    <button onclick="restartGameSequence()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-6 py-4 rounded-2xl shadow-lg transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right text-xl"></i>
+                        <span>JUGAR DE NUEVO</span>
+                    </button>
+                    <button onclick="showScreen('screen-home')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold px-6 py-4 rounded-2xl shadow-md transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-house text-xl"></i>
+                        <span>MENÚ PRINCIPAL</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 7: TEACHER DASHBOARD -->
+        <section id="screen-teacher" class="hidden w-full transition-all duration-300">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-purple-300 max-w-5xl mx-auto">
+                <!-- Dashboard Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-4 mb-6 gap-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-purple-600 text-white rounded-2xl flex items-center justify-center text-2xl shadow-md">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-black text-purple-950">
+                                Panel de la Docente: Darlis Castilla
+                            </h2>
+                            <p class="text-xs text-purple-600 font-bold">Gestión y Seguimiento Académico de Preescolar</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <button onclick="exportDataCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-sm flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-file-csv text-lg"></i>
+                            <span>Exportar CSV</span>
+                        </button>
+                        <button onclick="confirmClearDataModal()" class="bg-rose-500 hover:bg-rose-600 text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-sm flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Limpiar Datos</span>
+                        </button>
+                        <button onclick="showScreen('screen-home')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2.5 rounded-xl font-bold text-sm transition-all">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Summary Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-purple-200 text-purple-700 rounded-xl flex items-center justify-center text-xl font-black">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-bold uppercase block">Total Intentos</span>
+                            <span id="dash-total-students" class="text-2xl font-black text-purple-900">0</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-emerald-200 text-emerald-700 rounded-xl flex items-center justify-center text-xl font-black">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-bold uppercase block">Promedio General</span>
+                            <span id="dash-avg-score" class="text-2xl font-black text-emerald-900">0 pts</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-amber-200 text-amber-700 rounded-xl flex items-center justify-center text-xl font-black">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-bold uppercase block">Grado Activo</span>
+                            <span id="dash-active-filter-label" class="text-lg font-black text-amber-900">Todos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters Bar -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-4 bg-slate-50 p-4 rounded-2xl border">
+                    <div class="flex items-center space-x-2 w-full sm:w-auto">
+                        <span class="text-sm font-bold text-slate-600">Filtrar por Grado:</span>
+                        <div class="flex bg-white rounded-xl p-1 border shadow-sm">
+                            <button onclick="setDashboardFilter('All')" id="filter-btn-all" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-purple-600 text-white transition-all">
+                                Todos
+                            </button>
+                            <button onclick="setDashboardFilter('Jardín')" id="filter-btn-jardin" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 hover:text-purple-600 transition-all">
+                                Jardín
+                            </button>
+                            <button onclick="setDashboardFilter('Transición')" id="filter-btn-transicion" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 hover:text-purple-600 transition-all">
+                                Transición
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400"></i>
+                        <input type="text" id="dash-search" oninput="renderTeacherTable()" placeholder="Buscar por nombre..." class="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-purple-500">
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-purple-100/70 text-purple-950 text-xs font-black uppercase tracking-wider">
+                                <th class="p-4">Estudiante</th>
+                                <th class="p-4">Grado</th>
+                                <th class="p-4">Puntaje Total</th>
+                                <th class="p-4">Porcentaje</th>
+                                <th class="p-4">Fecha y Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dash-table-body" class="divide-y divide-slate-100 text-sm font-semibold text-slate-700">
+                            <!-- Table rows injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-4 text-center text-xs text-slate-400 font-medium">
+        <p>Desarrollado para Educación Preescolar &copy; 2026 | Docente Darlis Castilla</p>
+    </footer>
+
+    <!-- MODAL 1: TEACHER PIN CODE ACCESS -->
+    <div id="modal-pin" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-sm w-full shadow-2xl border-4 border-purple-200 text-center space-y-4">
+            <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+                <h4 class="text-2xl font-black text-slate-800">Acceso Docente</h4>
+                <p class="text-xs text-slate-500 mt-1">Ingresa el PIN de seguridad (Default: 1234)</p>
+            </div>
+
+            <div>
+                <input type="password" id="teacher-pin-input" maxlength="6" placeholder="****" class="w-full text-center text-3xl font-black tracking-widest py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-purple-500">
+                <p id="pin-error-msg" class="text-rose-500 text-xs font-bold mt-2 hidden">¡PIN Incorrecto! Intenta de nuevo.</p>
+            </div>
+
+            <div class="flex gap-2">
+                <button onclick="closePinModal()" class="w-1/2 py-3 bg-slate-100 text-slate-600 font-extrabold rounded-xl hover:bg-slate-200 transition-all">
+                    Cancelar
+                </button>
+                <button onclick="validateTeacherPin()" class="w-1/2 py-3 bg-purple-600 text-white font-extrabold rounded-xl hover:bg-purple-700 shadow-md transition-all">
+                    Ingresar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CONFIRM CLEAR DATA -->
+    <div id="modal-confirm-clear" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border-4 border-rose-200 text-center space-y-4">
+            <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <h4 class="text-2xl font-black text-slate-800">¿Borrar Registros?</h4>
+                <p class="text-xs text-slate-500 mt-1">Esta acción eliminará todos los registros guardados en este dispositivo. No se puede deshacer.</p>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeClearModal()" class="w-1/2 py-3 bg-slate-100 text-slate-600 font-extrabold rounded-xl hover:bg-slate-200 transition-all">
+                    Cancelar
+                </button>
+                <button onclick="executeClearData()" class="w-1/2 py-3 bg-rose-600 text-white font-extrabold rounded-xl hover:bg-rose-700 shadow-md transition-all">
+                    Sí, Borrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           GLOBAL CONSTANTS & DATA DEFINITIONS
+           ========================================================================== */
+        const NUMBERS_DATA = [
+            { digit: 1, english: "One", spanish: "Uno", emoji: "🍎", bg: "bg-pink-100", border: "border-pink-300", text: "text-pink-600" },
+            { digit: 2, english: "Two", spanish: "Dos", emoji: "🦆", bg: "bg-blue-100", border: "border-blue-300", text: "text-blue-600" },
+            { digit: 3, english: "Three", spanish: "Tres", emoji: "⭐", bg: "bg-amber-100", border: "border-amber-300", text: "text-amber-600" },
+            { digit: 4, english: "Four", spanish: "Cuatro", emoji: "🐱", bg: "bg-purple-100", border: "border-purple-300", text: "text-purple-600" },
+            { digit: 5, english: "Five", spanish: "Cinco", emoji: "🎈", bg: "bg-emerald-100", border: "border-emerald-300", text: "text-emerald-600" },
+            { digit: 6, english: "Six", spanish: "Seis", emoji: "🚀", bg: "bg-rose-100", border: "border-rose-300", text: "text-rose-600" },
+            { digit: 7, english: "Seven", spanish: "Siete", emoji: "🍓", bg: "bg-cyan-100", border: "border-cyan-300", text: "text-cyan-600" },
+            { digit: 8, english: "Eight", spanish: "Ocho", emoji: "🚗", bg: "bg-orange-100", border: "border-orange-300", text: "text-orange-600" },
+            { digit: 9, english: "Nine", spanish: "Nueve", emoji: "🐸", bg: "bg-teal-100", border: "border-teal-300", text: "text-teal-600" },
+            { digit: 10, english: "Ten", spanish: "Diez", emoji: "🧸", bg: "bg-indigo-100", border: "border-indigo-300", text: "text-indigo-600" }
+        ];
+
+        const TEACHER_PIN = "1234";
+        const LOCAL_STORAGE_KEY = "preschool_english_numbers_data_v1";
+
+        /* Application State */
+        let state = {
+            currentUser: { firstName: "", lastName: "", grade: "Jardín" },
+            gameScore: 0,
+            g1Questions: [],
+            g1Index: 0,
+            g1CurrentTarget: null,
+
+            g2Questions: [],
+            g2Index: 0,
+            g2CurrentTarget: null,
+
+            g3Questions: [],
+            g3Index: 0,
+            g3CurrentTarget: null,
+
+            activeTeacherFilter: "All"
+        };
+
+        /* Sound FX Generator (Web Audio API) */
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            return audioCtx;
+        }
+
+        function playSoundFx(type) {
+            try {
+                const ctx = getAudioContext();
+                if (ctx.state === 'suspended') {
+                    ctx.resume();
+                }
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'correct') {
+                    // Cheerful Arpeggio Tone
+                    const now = ctx.currentTime;
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'wrong') {
+                    // Soft Low Buzz Tone
+                    const now = ctx.currentTime;
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+            } catch (e) {
+                console.log("Web Audio not supported or blocked");
+            }
+        }
+
+        /* Web Speech API Implementation (Native Speech Synthesis) */
+        function speakWord(text, lang = 'en-US') {
+            if ('speechSynthesis' in window) {
+                // Cancel ongoing speech
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = lang;
+                utterance.rate = 0.85; // Slightly slower for kids clarity
+                utterance.pitch = 1.1; // Friendly pitch
+
+                // Try selecting a good English voice if available
+                const voices = window.speechSynthesis.getVoices();
+                const englishVoice = voices.find(v => v.lang.includes('en') || v.lang.includes('EN'));
+                if (englishVoice) {
+                    utterance.voice = englishVoice;
+                }
+
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function toggleAudioSpeech() {
+            speakWord("Welcome to Numbers Kids! One, Two, Three, Four, Five!");
+        }
+
+        /* ==========================================================================
+           NAVIGATION & UI UTILITIES
+           ========================================================================== */
+        function showScreen(screenId) {
+            const screens = ['screen-home', 'screen-register', 'screen-game1', 'screen-game2', 'screen-game3', 'screen-results', 'screen-teacher'];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            const activeEl = document.getElementById(screenId);
+            if (activeEl) {
+                activeEl.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        /* Random Helper */
+        function getRandomElements(arr, count) {
+            const shuffled = [...arr].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        /* ==========================================================================
+           MODO ALUMNO: REGISTRATION & GAME SEQUENCES
+           ========================================================================== */
+        function handleRegistration(e) {
+            e.preventDefault();
+            const fName = document.getElementById('student-firstname').value.trim();
+            const lName = document.getElementById('student-lastname').value.trim();
+            const gradeEl = document.querySelector('input[name="student-grade"]:checked');
+
+            if (!fName || !lName) return;
+
+            state.currentUser = {
+                firstName: fName,
+                lastName: lName,
+                grade: gradeEl ? gradeEl.value : 'Jardín'
+            };
+
+            // Reset Game state
+            state.gameScore = 0;
+            initGame1Sequence();
+        }
+
+        /* --------------------------------------------------------------------------
+           GAME 1: AUDITIVO (LISTENING)
+           -------------------------------------------------------------------------- */
+        function initGame1Sequence() {
+            // Generate 3 random target numbers
+            state.g1Questions = getRandomElements(NUMBERS_DATA, 3);
+            state.g1Index = 0;
+            loadGame1Question();
+            showScreen('screen-game1');
+        }
+
+        function loadGame1Question() {
+            if (state.g1Index >= state.g1Questions.length) {
+                // Game 1 Complete -> Go to Game 2
+                initGame2Sequence();
+                return;
+            }
+
+            state.g1CurrentTarget = state.g1Questions[state.g1Index];
+            document.getElementById('g1-progress-text').innerText = `${state.g1Index + 1} / 3`;
+
+            // Auto speak current number with short delay
+            setTimeout(() => {
+                playCurrentQuestionSpeech();
+            }, 300);
+
+            // Generate 4 Options (1 correct + 3 wrong)
+            const wrongOpts = NUMBERS_DATA.filter(n => n.digit !== state.g1CurrentTarget.digit);
+            const selectedWrong = getRandomElements(wrongOpts, 3);
+            const options = [...selectedWrong, state.g1CurrentTarget].sort(() => 0.5 - Math.random());
+
+            const container = document.getElementById('g1-options-container');
+            container.innerHTML = '';
+
+            options.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `p-6 rounded-3xl border-4 ${item.border} ${item.bg} hover:shadow-xl transition-all transform hover:scale-105 active:scale-95 flex flex-col items-center justify-center space-y-2 cursor-pointer`;
+                btn.onclick = () => evaluateGame1Choice(item, btn);
+
+                btn.innerHTML = `
+                    <span class="text-5xl font-black ${item.text}">${item.digit}</span>
+                    <span class="text-2xl">${item.emoji}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function playCurrentQuestionSpeech() {
+            if (state.g1CurrentTarget) {
+                speakWord(state.g1CurrentTarget.english);
+            }
+        }
+
+        function evaluateGame1Choice(chosenItem, btnElement) {
+            if (chosenItem.digit === state.g1CurrentTarget.digit) {
+                // Correct!
+                playSoundFx('correct');
+                confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+                state.gameScore += 100;
+
+                btnElement.classList.add('bg-green-300', 'border-green-500');
+
+                setTimeout(() => {
+                    state.g1Index++;
+                    loadGame1Question();
+                }, 1000);
+            } else {
+                // Wrong
+                playSoundFx('wrong');
+                btnElement.classList.add('animate-shake', 'bg-rose-200', 'border-rose-400');
+                setTimeout(() => {
+                    btnElement.classList.remove('animate-shake', 'bg-rose-200', 'border-rose-400');
+                }, 600);
+            }
+        }
+
+        /* --------------------------------------------------------------------------
+           GAME 2: READING & WORD MATCH
+           -------------------------------------------------------------------------- */
+        function initGame2Sequence() {
+            state.g2Questions = getRandomElements(NUMBERS_DATA, 3);
+            state.g2Index = 0;
+            loadGame2Question();
+            showScreen('screen-game2');
+        }
+
+        function loadGame2Question() {
+            if (state.g2Index >= state.g2Questions.length) {
+                // Game 2 Complete -> Go to Game 3
+                initGame3Sequence();
+                return;
+            }
+
+            state.g2CurrentTarget = state.g2Questions[state.g2Index];
+            document.getElementById('g2-progress-text').innerText = `${state.g2Index + 1} / 3`;
+
+            // Display Word Target
+            document.getElementById('g2-target-word').innerText = state.g2CurrentTarget.english;
+            
+            setTimeout(() => {
+                speakWord(state.g2CurrentTarget.english);
+            }, 300);
+
+            // Generate Options (Showing Digits / Emojis)
+            const wrongOpts = NUMBERS_DATA.filter(n => n.digit !== state.g2CurrentTarget.digit);
+            const selectedWrong = getRandomElements(wrongOpts, 3);
+            const options = [...selectedWrong, state.g2CurrentTarget].sort(() => 0.5 - Math.random());
+
+            const container = document.getElementById('g2-options-container');
+            container.innerHTML = '';
+
+            options.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `p-6 rounded-3xl border-4 ${item.border} ${item.bg} hover:shadow-xl transition-all transform hover:scale-105 active:scale-95 flex flex-col items-center justify-center space-y-2 cursor-pointer`;
+                btn.onclick = () => evaluateGame2Choice(item, btn);
+
+                btn.innerHTML = `
+                    <span class="text-4xl font-black ${item.text}">${item.digit}</span>
+                    <span class="text-xs font-bold text-slate-500 uppercase">"${item.spanish}"</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function evaluateGame2Choice(chosenItem, btnElement) {
+            if (chosenItem.digit === state.g2CurrentTarget.digit) {
+                playSoundFx('correct');
+                confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+                state.gameScore += 100;
+
+                btnElement.classList.add('bg-green-300', 'border-green-500');
+
+                setTimeout(() => {
+                    state.g2Index++;
+                    loadGame2Question();
+                }, 1000);
+            } else {
+                playSoundFx('wrong');
+                btnElement.classList.add('animate-shake', 'bg-rose-200', 'border-rose-400');
+                setTimeout(() => {
+                    btnElement.classList.remove('animate-shake', 'bg-rose-200', 'border-rose-400');
+                }, 600);
+            }
+        }
+
+        /* --------------------------------------------------------------------------
+           GAME 3: COUNTING OBJECTS
+           -------------------------------------------------------------------------- */
+        function initGame3Sequence() {
+            state.g3Questions = getRandomElements(NUMBERS_DATA, 3);
+            state.g3Index = 0;
+            loadGame3Question();
+            showScreen('screen-game3');
+        }
+
+        function loadGame3Question() {
+            if (state.g3Index >= state.g3Questions.length) {
+                // All Games Finished!
+                finishAllGames();
+                return;
+            }
+
+            state.g3CurrentTarget = state.g3Questions[state.g3Index];
+            document.getElementById('g3-progress-text').innerText = `${state.g3Index + 1} / 3`;
+
+            // Populate Animated Objects Canvas
+            const objectsBox = document.getElementById('g3-objects-box');
+            objectsBox.innerHTML = '';
+            
+            for (let i = 0; i < state.g3CurrentTarget.digit; i++) {
+                const itemSpan = document.createElement('span');
+                itemSpan.className = "text-4xl md:text-5xl animate-bounce-gentle transition-transform cursor-pointer hover:scale-125";
+                itemSpan.innerText = state.g3CurrentTarget.emoji;
+                itemSpan.onclick = () => {
+                    speakWord((i + 1).toString());
+                };
+                objectsBox.appendChild(itemSpan);
+            }
+
+            // Options show Number + English Word
+            const wrongOpts = NUMBERS_DATA.filter(n => n.digit !== state.g3CurrentTarget.digit);
+            const selectedWrong = getRandomElements(wrongOpts, 3);
+            const options = [...selectedWrong, state.g3CurrentTarget].sort(() => 0.5 - Math.random());
+
+            const container = document.getElementById('g3-options-container');
+            container.innerHTML = '';
+
+            options.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `p-5 rounded-3xl border-4 ${item.border} ${item.bg} hover:shadow-xl transition-all transform hover:scale-105 active:scale-95 flex flex-col items-center justify-center space-y-1 cursor-pointer`;
+                btn.onclick = () => evaluateGame3Choice(item, btn);
+
+                btn.innerHTML = `
+                    <span class="text-3xl font-black ${item.text}">${item.digit}</span>
+                    <span class="text-sm font-black text-slate-700 tracking-wider uppercase">${item.english}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function evaluateGame3Choice(chosenItem, btnElement) {
+            if (chosenItem.digit === state.g3CurrentTarget.digit) {
+                playSoundFx('correct');
+                confetti({ particleCount: 50, spread: 70, origin: { y: 0.6 } });
+                state.gameScore += 100;
+
+                btnElement.classList.add('bg-green-300', 'border-green-500');
+
+                setTimeout(() => {
+                    state.g3Index++;
+                    loadGame3Question();
+                }, 1000);
+            } else {
+                playSoundFx('wrong');
+                btnElement.classList.add('animate-shake', 'bg-rose-200', 'border-rose-400');
+                setTimeout(() => {
+                    btnElement.classList.remove('animate-shake', 'bg-rose-200', 'border-rose-400');
+                }, 600);
+            }
+        }
+
+        /* --------------------------------------------------------------------------
+           COMPLETION & SAVE TO LOCALSTORAGE
+           -------------------------------------------------------------------------- */
+        function finishAllGames() {
+            const finalScore = state.gameScore; // Max score 900 or scaled to 300
+            const scaledScore = Math.min(300, finalScore); // 3 questions per game * 100 = max 900 -> let's display raw 900 or percentage
+
+            // Save entry to LocalStorage
+            saveAttemptToLocalStorage({
+                firstName: state.currentUser.firstName,
+                lastName: state.currentUser.lastName,
+                grade: state.currentUser.grade,
+                score: scaledScore,
+                maxScore: 300,
+                date: new Date().toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' })
+            });
+
+            // Update Results Screen
+            document.getElementById('res-student-name').innerText = `¡Excelente trabajo, ${state.currentUser.firstName} ${state.currentUser.lastName}!`;
+            document.getElementById('res-score-number').innerText = scaledScore;
+
+            // Render Stars
+            const starsBox = document.getElementById('res-stars-container');
+            starsBox.innerHTML = '';
+            const starCount = scaledScore >= 250 ? 3 : (scaledScore >= 150 ? 2 : 1);
+            for (let i = 0; i < 3; i++) {
+                const star = document.createElement('i');
+                star.className = i < starCount ? "fa-solid fa-star text-amber-400 animate-bounce" : "fa-regular fa-star text-slate-300";
+                starsBox.appendChild(star);
+            }
+
+            // Big Celebration
+            showScreen('screen-results');
+            speakWord(`Great job ${state.currentUser.firstName}! You got ${scaledScore} points!`);
+            confetti({ particleCount: 100, spread: 100, origin: { y: 0.5 } });
+        }
+
+        function saveAttemptToLocalStorage(record) {
+            try {
+                const existing = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+                existing.unshift(record); // Add to beginning
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(existing));
+            } catch (e) {
+                console.error("Error saving to localStorage", e);
+            }
+        }
+
+        function restartGameSequence() {
+            state.gameScore = 0;
+            initGame1Sequence();
+        }
+
+        /* ==========================================================================
+           MODO DOCENTE: SECURITY & DASHBOARD
+           ========================================================================== */
+        function showTeacherLogin() {
+            document.getElementById('teacher-pin-input').value = '';
+            document.getElementById('pin-error-msg').classList.add('hidden');
+            document.getElementById('modal-pin').classList.remove('hidden');
+        }
+
+        function closePinModal() {
+            document.getElementById('modal-pin').classList.add('hidden');
+        }
+
+        function validateTeacherPin() {
+            const inputPin = document.getElementById('teacher-pin-input').value;
+            if (inputPin === TEACHER_PIN) {
+                closePinModal();
+                renderTeacherDashboard();
+                showScreen('screen-teacher');
+            } else {
+                document.getElementById('pin-error-msg').classList.remove('hidden');
+            }
+        }
+
+        function renderTeacherDashboard() {
+            renderTeacherTable();
+        }
+
+        function setDashboardFilter(grade) {
+            state.activeTeacherFilter = grade;
+
+            // Toggle active button CSS
+            ['all', 'jardin', 'transicion'].forEach(id => {
+                const btn = document.getElementById(`filter-btn-${id}`);
+                if (btn) {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 hover:text-purple-600 transition-all";
+                }
+            });
+
+            const activeBtn = document.getElementById(`filter-btn-${grade.toLowerCase()}`);
+            if (activeBtn) {
+                activeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-purple-600 text-white transition-all";
+            }
+
+            document.getElementById('dash-active-filter-label').innerText = grade;
+            renderTeacherTable();
+        }
+
+        function getStoredData() {
+            try {
+                return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function renderTeacherTable() {
+            const allRecords = getStoredData();
+            const searchTerm = (document.getElementById('dash-search').value || '').toLowerCase();
+
+            // Filter by Grade & Search
+            const filtered = allRecords.filter(item => {
+                const matchesGrade = state.activeTeacherFilter === "All" || item.grade === state.activeTeacherFilter;
+                const fullName = `${item.firstName} ${item.lastName}`.toLowerCase();
+                const matchesSearch = fullName.includes(searchTerm);
+                return matchesGrade && matchesSearch;
+            });
+
+            // Update Summary Stats
+            document.getElementById('dash-total-students').innerText = filtered.length;
+            
+            if (filtered.length > 0) {
+                const avg = Math.round(filtered.reduce((acc, curr) => acc + (curr.score || 0), 0) / filtered.length);
+                document.getElementById('dash-avg-score').innerText = `${avg} pts`;
+            } else {
+                document.getElementById('dash-avg-score').innerText = `0 pts`;
+            }
+
+            // Populate Table
+            const tbody = document.getElementById('dash-table-body');
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="p-8 text-center text-slate-400 font-medium">
+                            No se encontraron registros de estudiantes.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filtered.forEach(record => {
+                const percentage = Math.round((record.score / (record.maxScore || 300)) * 100);
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors border-b border-slate-100";
+
+                tr.innerHTML = `
+                    <td class="p-4 font-bold text-slate-800">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-black">
+                                ${record.firstName.charAt(0)}
+                            </span>
+                            <span>${record.firstName} ${record.lastName}</span>
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-black ${record.grade === 'Jardín' ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'}">
+                            ${record.grade}
+                        </span>
+                    </td>
+                    <td class="p-4 font-black text-slate-900">
+                        ${record.score} / ${record.maxScore || 300}
+                    </td>
+                    <td class="p-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-16 bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-purple-600 h-full" style="width: ${percentage}%"></div>
+                            </div>
+                            <span class="text-xs font-bold text-slate-600">${percentage}%</span>
+                        </div>
+                    </td>
+                    <td class="p-4 text-xs text-slate-500 font-medium">
+                        ${record.date || '---'}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        /* Export Data as CSV */
+        function exportDataCSV() {
+            const records = getStoredData();
+            if (records.length === 0) {
+                alert("No hay datos para exportar.");
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Nombre,Apellido,Grado,Puntaje,PuntajeMaximo,Fecha\n";
+
+            records.forEach(r => {
+                csvContent += `"${r.firstName}","${r.lastName}","${r.grade}",${r.score},${r.maxScore || 300},"${r.date}"\n`;
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Reporte_Ingles_Profe_DarlisCastilla_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        /* Clear Data Modal Handlers */
+        function confirmClearDataModal() {
+            document.getElementById('modal-confirm-clear').classList.remove('hidden');
+        }
+
+        function closeClearModal() {
+            document.getElementById('modal-confirm-clear').classList.add('hidden');
+        }
+
+        function executeClearData() {
+            localStorage.removeItem(LOCAL_STORAGE_KEY);
+            closeClearModal();
+            renderTeacherTable();
+        }
+
+        /* App Startup Initialization */
+        window.onload = function() {
+            // Warm up speech synthesis voices
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+        };
+    </script>
+</body>
+</html>
